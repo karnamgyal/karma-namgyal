@@ -152,6 +152,7 @@ a:hover {
 .dash-list {
   list-style: none;
   color: var(--fg-2);
+  text-wrap: pretty;
 }
 .dash-list li {
   position: relative;
