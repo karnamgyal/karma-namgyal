@@ -527,22 +527,3 @@ a:hover {
   }
 }
 
-/* featured star on a project image */
-.star {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(16, 16, 16, 0.72);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-}
-.star svg {
-  width: 15px;
-  height: 15px;
-  fill: #f6d36b;
-}
