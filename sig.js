@@ -33,16 +33,29 @@
       '" shape-rendering="crispEdges" aria-hidden="true">' + r + "</svg>";
   }
 
-  function burst(color) {
-    for (var i = 0; i < 10; i++) {
+  // each sprite arrives with its own effect
+  var FX = {
+    ember: { n: 9, color: ["#f09a3a", "#f6d36b"], spread: Math.PI * 0.8, dir: -Math.PI / 2, dist: [18, 34], cls: "bit-rise" },
+    tide:  { n: 10, color: ["#5aa7d6", "#a9d6ef"], spread: Math.PI * 1.2, dir: -Math.PI / 2, dist: [14, 24], cls: "bit-fall" },
+    void:  { n: 12, color: ["#9b86d6", "#3d2c63"], spread: Math.PI * 2, dir: 0, dist: [26, 36], cls: "bit-in" },
+    shard: { n: 6, color: ["#5fae93", "#bfe8d8"], spread: Math.PI * 2, dir: 0, dist: [20, 30], cls: "bit-shard" },
+    storm: { n: 8, color: ["#f6d36b", "#ffffff"], spread: Math.PI * 2, dir: 0, dist: [24, 40], cls: "bit-zap" },
+    frost: { n: 6, color: ["#bfe3ef", "#ffffff"], spread: Math.PI * 2, dir: -Math.PI / 2, dist: [26, 30], cls: "bit-frost" },
+  };
+
+  function burst(name) {
+    var fx = FX[name];
+    for (var i = 0; i < fx.n; i++) {
       var p = document.createElement("span");
-      p.className = "sig-bit";
-      var a = (i / 10) * Math.PI * 2, d = 22 + Math.random() * 14;
-      p.style.background = color;
+      p.className = "sig-bit " + fx.cls;
+      var a = fx.dir - fx.spread / 2 + (fx.n > 1 ? (i / (fx.n - (fx.spread >= Math.PI * 2 ? 0 : 1))) : 0.5) * fx.spread;
+      var d = fx.dist[0] + Math.random() * (fx.dist[1] - fx.dist[0]);
+      p.style.background = fx.color[i % fx.color.length];
       p.style.setProperty("--dx", Math.cos(a) * d + "px");
       p.style.setProperty("--dy", Math.sin(a) * d + "px");
+      p.style.setProperty("--rot", (a * 180 / Math.PI) + "deg");
       btn.appendChild(p);
-      setTimeout(p.remove.bind(p), 600);
+      setTimeout(p.remove.bind(p), 800);
     }
   }
 
@@ -54,13 +67,15 @@
   btn.innerHTML = '<span class="sig-art"></span>';
   show();
   btn.addEventListener("click", function () {
-    burst(PAL[SPRITES[names[idx]].trail]);
-    btn.classList.remove("pop");
-    void btn.offsetWidth; // restart the animation
-    btn.classList.add("pop");
+    btn.classList.remove("out");
+    void btn.offsetWidth;
+    btn.classList.add("out");
     setTimeout(function () {
       idx = (idx + 1) % names.length;
+      var name = names[idx];
       show();
-    }, 140);
+      btn.className = "sig-btn in-" + name;
+      burst(name);
+    }, 150);
   });
 })();
