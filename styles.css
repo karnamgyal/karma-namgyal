@@ -413,6 +413,7 @@ a:hover {
 .sig-btn {
   position: relative;
   flex-shrink: 0;
+  margin-left: 6px;
   width: 34px;
   height: 36px;
   padding: 0;
@@ -452,12 +453,12 @@ a:hover {
 }
 .in-void .sig-art { animation: in-void 0.55s ease-out; }
 @keyframes in-void {
-  0% { transform: scale(2.2) rotate(180deg); opacity: 0; }
+  0% { transform: scale(1.5) rotate(180deg); opacity: 0; }
   100% { transform: none; opacity: 1; }
 }
 .in-storm .sig-art { animation: in-storm 0.4s linear; }
 @keyframes in-storm {
-  0%, 30%, 60% { filter: brightness(3); transform: translateX(-2px); }
+  0%, 30%, 60% { filter: brightness(3); transform: translateX(1px); }
   15%, 45%, 75% { filter: brightness(1); transform: translateX(2px); }
   100% { filter: none; transform: none; }
 }

@@ -48,7 +48,7 @@
       var a = fx.dir - fx.spread / 2 + (fx.n > 1 ? (i / (fx.n - (fx.spread >= Math.PI * 2 ? 0 : 1))) : 0.5) * fx.spread;
       var d = fx.dist[0] + Math.random() * (fx.dist[1] - fx.dist[0]);
       p.style.background = fx.color[i % fx.color.length];
-      p.style.setProperty("--dx", Math.cos(a) * d + "px");
+      p.style.setProperty("--dx", Math.abs(Math.cos(a)) * d + "px"); // never toward the name
       p.style.setProperty("--dy", Math.sin(a) * d + "px");
       p.style.setProperty("--rot", (a * 180 / Math.PI) + "deg");
       btn.appendChild(p);
