@@ -17,7 +17,16 @@
   var names = Object.keys(SPRITES);
   var btn = document.getElementById("sig");
   if (!btn) return;
-  var idx = Math.floor(Math.random() * names.length);
+  // The galaxy (void) orb is the default. A pick made by clicking is kept
+  // for the browser session, but refreshing the page resets to the galaxy.
+  var KEY = "karma-sprite";
+  var idx = names.indexOf("void");
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    var saved = sessionStorage.getItem(KEY);
+    if (nav && nav.type === "reload") sessionStorage.removeItem(KEY);
+    else if (saved && names.indexOf(saved) >= 0) idx = names.indexOf(saved);
+  } catch (e) {}
 
   function svg(name) {
     var rows = SPRITES[name].rows, r = "";
@@ -70,6 +79,7 @@
     setTimeout(function () {
       idx = (idx + 1) % names.length;
       var name = names[idx];
+      try { sessionStorage.setItem(KEY, name); } catch (e) {}
       show();
       btn.className = "sig-btn in-" + name;
       burst(name);
