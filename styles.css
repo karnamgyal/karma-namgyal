@@ -410,12 +410,48 @@ a:hover {
   align-items: center;
   gap: 10px;
 }
-.sig {
+.sig-btn {
+  position: relative;
   flex-shrink: 0;
-  transition: transform 0.2s;
+  width: 34px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
 }
-.name:hover .sig {
-  transform: translateY(-2px) scale(1.08);
+.sig-art,
+.sig-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sig-btn:hover .sig-art {
+  transform: translateY(-2px);
+}
+.sig-art {
+  transition: transform 0.15s;
+}
+.sig-btn.pop .sig-art {
+  animation: sig-pop 0.32s ease-out;
+}
+@keyframes sig-pop {
+  0% { transform: scale(1) rotate(0); }
+  40% { transform: scale(0.2) rotate(-90deg); filter: brightness(2.5); }
+  100% { transform: scale(1) rotate(0); }
+}
+.sig-bit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  pointer-events: none;
+  animation: sig-bit 0.55s ease-out forwards;
+}
+@keyframes sig-bit {
+  from { transform: translate(-50%, -50%); opacity: 1; }
+  to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))); opacity: 0; }
 }
 .cards {
   display: grid;
