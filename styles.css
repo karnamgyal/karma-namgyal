@@ -45,7 +45,6 @@
   --faint: #474747;
   --line: #242424;
   --hover: #1c1c1c;
-  --accent: #e0a45c;
 
   color-scheme: dark;
 }
@@ -405,20 +404,7 @@ a:hover {
   }
 }
 
-/* ---------- accent, name sprite, projects grid ---------- */
-a:hover {
-  text-decoration-color: var(--accent);
-}
-.seg-btn.active,
-.seg-btn.active:hover {
-  background: var(--accent);
-  color: #1a1410;
-}
-.dash-list li::before,
-.row::before {
-  color: var(--accent);
-  opacity: 0.7;
-}
+/* ---------- name sprite, projects grid ---------- */
 .name {
   display: flex;
   align-items: center;
