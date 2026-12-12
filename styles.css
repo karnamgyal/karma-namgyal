@@ -141,18 +141,6 @@ a:hover {
   color: var(--bg);
   background: var(--fg);
 }
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 4px;
-  padding: 6px 8px;
-}
-.theme-toggle svg {
-  width: 15px;
-  height: 15px;
-  display: block;
-}
 
 /* ---------- home: hero ---------- */
 .hero {
