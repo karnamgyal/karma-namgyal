@@ -455,11 +455,6 @@ a:hover {
   0% { transform: scale(2.2) rotate(180deg); opacity: 0; }
   100% { transform: none; opacity: 1; }
 }
-.in-shard .sig-art { animation: in-shard 0.4s steps(4); transform-origin: bottom; }
-@keyframes in-shard {
-  0% { transform: scaleY(0); }
-  100% { transform: scaleY(1); }
-}
 .in-storm .sig-art { animation: in-storm 0.4s linear; }
 @keyframes in-storm {
   0%, 30%, 60% { filter: brightness(3); transform: translateX(-2px); }
@@ -501,11 +496,6 @@ a:hover {
   from { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))); opacity: 0; }
   30% { opacity: 1; }
   to { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
-}
-.bit-shard { width: 3px; height: 9px; animation: bit-shard 0.55s ease-out forwards; }
-@keyframes bit-shard {
-  from { transform: translate(-50%, -50%) rotate(calc(var(--rot) + 90deg)); opacity: 1; }
-  to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(calc(var(--rot) + 90deg)); opacity: 0; }
 }
 .bit-zap { width: 2px; height: 2px; animation: bit-zap 0.35s steps(3) forwards; }
 @keyframes bit-zap {
