@@ -19,24 +19,18 @@
     <link rel="icon" href="./favicon-star.svg" type="image/svg+xml" />
     <link rel="preload" href="./assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./styles.css?v=3" />
+    <link rel="stylesheet" href="./styles.css?v=8" />
     <script src="./theme.js"></script>
-    <script src="./sprites.js?v=3" defer></script>
+    <script src="./sig.js" defer></script>
   </head>
   <body>
     <header class="top-row">
-      <h1 class="name">hi, I'm Karma.</h1>
+      <h1 class="name">Hi, I'm Karma
+        <button class="sig-btn" id="sig" type="button" aria-label="Shuffle the sprite"></button>
+      </h1>
       <nav class="seg" aria-label="Site">
-        <a class="seg-btn active" aria-current="page" href="./index.html">home</a>
-        <a class="seg-btn" href="./projects.html">projects</a>
-        <button
-          class="seg-btn theme-toggle"
-          type="button"
-          onclick="toggleDark()"
-          id="tog"
-          aria-label="Toggle theme"
-          title="Toggle theme"
-        ></button>
+        <a class="seg-btn active" aria-current="page" href="./index.html">Home</a>
+        <a class="seg-btn" href="./projects.html">Projects</a>
       </nav>
     </header>
 
@@ -70,7 +64,7 @@
     </div>
 
     <section class="block">
-      <h2 class="label">experience<span class="count">2</span></h2>
+      <h2 class="label">Experience</h2>
       <ul class="rows">
         <li class="row">
           <div class="row-head">
@@ -94,8 +88,7 @@
             <span class="row-date">May 2026 – Dec 2026</span>
           </div>
           <p class="row-desc">
-            Deep learning to encode multi-site MER data from DBS for downstream
-            tasks
+            Machine learning models to encode DBS microelectrode recordings
           </p>
         </li>
         <li class="row">
@@ -109,14 +102,14 @@
             <span class="row-date">Sep 2025 – Aug 2026</span>
           </div>
           <p class="row-desc">
-            R&amp;D ML pipelines to support post-stroke rehabilitation hardware
+            Deep learning models for stroke rehabilitation hardware
           </p>
         </li>
       </ul>
     </section>
 
     <section class="block">
-      <h2 class="label">education<span class="count">1</span></h2>
+      <h2 class="label">Education</h2>
       <ul class="rows">
         <li class="row">
           <div class="row-head">
@@ -169,18 +162,6 @@
             />
             <rect x="2" y="9" width="4" height="12" />
             <circle cx="4" cy="4" r="2" />
-          </svg>
-        </a>
-        <a
-          href="https://devpost.com/karnamgyal"
-          target="_blank"
-          title="Devpost"
-          aria-label="Devpost"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
-            <path
-              d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h4.811c3.173 0 5.51 2.265 5.51 6.31 0 4.045-2.337 6.31-5.51 6.31H7.595V5.694zm2.307 2.13v8.36h2.504c1.975 0 3.203-1.317 3.203-4.18 0-2.862-1.228-4.18-3.203-4.18H9.902z"
-            />
           </svg>
         </a>
         <a href="mailto:karma.namgyal@mail.utoronto.ca" title="Email" aria-label="Email">

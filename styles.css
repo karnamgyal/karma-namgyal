@@ -67,15 +67,15 @@ body {
   background: transparent;
   color: var(--fg);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  max-width: 628px;
+  max-width: 720px;
   margin: 0 auto;
   padding: 84px 24px 64px;
 }
 body.wide {
-  max-width: 680px;
+  max-width: 760px;
 }
 a {
   color: inherit;
@@ -109,7 +109,7 @@ a:hover {
 .name {
   font-family: var(--pixel);
   font-weight: 400;
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1.2;
   letter-spacing: 0.01em;
 }
@@ -120,7 +120,7 @@ a:hover {
 }
 .seg-btn {
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1;
   color: var(--muted);
   background: none;
@@ -141,23 +141,11 @@ a:hover {
   color: var(--bg);
   background: var(--fg);
 }
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 4px;
-  padding: 6px 8px;
-}
-.theme-toggle svg {
-  width: 13px;
-  height: 13px;
-  display: block;
-}
 
 /* ---------- home: hero ---------- */
 .hero {
   display: grid;
-  grid-template-columns: 1fr 168px;
+  grid-template-columns: 1fr 196px;
   gap: 32px;
   align-items: start;
 }
@@ -167,7 +155,7 @@ a:hover {
 }
 .dash-list li {
   position: relative;
-  padding-left: 18px;
+  padding-left: 22px;
   margin-bottom: 6px;
 }
 .dash-list li::before {
@@ -201,7 +189,7 @@ a:hover {
   margin-top: 40px;
 }
 .label {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
   margin-bottom: 12px;
   display: flex;
@@ -220,7 +208,7 @@ a:hover {
 }
 .row {
   position: relative;
-  padding-left: 18px;
+  padding-left: 22px;
 }
 .row::before {
   content: "—";
@@ -242,14 +230,14 @@ a:hover {
 }
 .row-date {
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .row-desc {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15.5px;
   line-height: 1.6;
   margin-top: 1px;
 }
@@ -278,13 +266,13 @@ a:hover {
   color: var(--fg);
 }
 .icon-links svg {
-  width: 17px;
-  height: 17px;
+  width: 19px;
+  height: 19px;
 }
 .copyright {
   font-family: var(--mono);
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 13px;
 }
 
 /* ---------- projects: cards ---------- */
@@ -352,7 +340,7 @@ a:hover {
 }
 .card-title {
   flex: 1;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.35;
@@ -373,23 +361,13 @@ a:hover {
   color: var(--fg);
 }
 .card-icons svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 .card-desc {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.6;
-}
-
-/* ---------- background sprites (drawn by sprites.js) ---------- */
-#bg-sprites {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
 }
 
 /* ---------- motion / small screens ---------- */
@@ -423,5 +401,74 @@ a:hover {
   .row-head {
     flex-direction: column;
     gap: 0;
+  }
+}
+
+/* ---------- name sprite, projects grid ---------- */
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sig-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.sig-art,
+.sig-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sig-btn:hover .sig-art {
+  transform: translateY(-2px);
+}
+.sig-art {
+  transition: transform 0.15s;
+}
+.sig-btn.pop .sig-art {
+  animation: sig-pop 0.32s ease-out;
+}
+@keyframes sig-pop {
+  0% { transform: scale(1) rotate(0); }
+  40% { transform: scale(0.2) rotate(-90deg); filter: brightness(2.5); }
+  100% { transform: scale(1) rotate(0); }
+}
+.sig-bit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  pointer-events: none;
+  animation: sig-bit 0.55s ease-out forwards;
+}
+@keyframes sig-bit {
+  from { transform: translate(-50%, -50%); opacity: 1; }
+  to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))); opacity: 0; }
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.card {
+  border-radius: 10px;
+}
+.card-title {
+  font-size: 16px;
+}
+.card-desc {
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
   }
 }
