@@ -529,3 +529,32 @@ a:hover {
   }
 }
 
+
+/* organization logos on experience and education rows */
+.rows .row {
+  padding-left: 62px;
+  min-height: 48px;
+}
+.rows .row::before {
+  content: none;
+}
+.row-logo {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #fff;
+}
+@media (max-width: 560px) {
+  .rows .row {
+    padding-left: 52px;
+  }
+  .row-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
+}
