@@ -175,14 +175,6 @@ a:hover {
   aspect-ratio: 1;
   border-radius: 8px;
   object-fit: cover;
-  filter: grayscale(100%);
-  transition: filter 0.2s;
-}
-.profile-photo-link:hover .profile-photo {
-  filter: grayscale(60%);
-}
-:root.dark .profile-photo {
-  opacity: 0.88;
 }
 
 /* ---------- home: sections ---------- */
