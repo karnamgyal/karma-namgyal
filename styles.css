@@ -548,6 +548,9 @@ a:hover {
   object-fit: cover;
   background: #fff;
 }
+.row-logo[src*="zynga"] {
+  background: #dc0606; /* match the logo so no white shows at the corners */
+}
 @media (max-width: 560px) {
   .rows .row {
     padding-left: 52px;
